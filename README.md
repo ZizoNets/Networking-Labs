@@ -1,6 +1,6 @@
 # Networking-Labs
 
-Networking labs that I build and document as I study. Most of them are Cisco, simulated in GNS3, and each one comes with its design, the configuration of every device and the tests that show it works.
+Networking labs that I build and document as I study. Most of them are Cisco, simulated in GNS3, and each one comes with its design, the configuration of every device and the tests that show it works as it should.
 
 ## How each lab is organised
 
