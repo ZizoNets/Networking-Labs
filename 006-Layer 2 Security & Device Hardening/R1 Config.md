@@ -59,7 +59,7 @@ The audit found Telnet with the password `cisco` and management allowed from any
 
 - `service password-encryption` hides any password that would otherwise appear in plain text in the configuration. It is a weak, reversible encoding (type 7), so it is only a protection against someone reading the screen, not a real hash.
 - `security passwords min-length 10` rejects any new password shorter than 10 characters.
-- `enable algorithm-type scrypt secret` protects privileged EXEC mode with scrypt (type 9), the strongest hash available on this image. It replaces the earlier `enable secret`, which uses MD5 (type 5).
+- `enable algorithm-type scrypt secret` protects privileged EXEC mode with scrypt (type 9), the strongest hash available on this image. It replaces the plain `enable secret` configured at the start, which uses MD5 (type 5) by default.
 
 **Users**
 

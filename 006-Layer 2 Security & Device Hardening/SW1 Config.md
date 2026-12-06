@@ -53,7 +53,7 @@ DHCP Snooping was enabled globally and for VLAN 10.
 
 ![dai](images/sw1-08-dai.png)
 
-DAI was enabled for VLAN 10, with automatic recovery for ports shut down by DAI and the same extra validation as on `SW2` (`ip dst-mac src-mac`).
+DAI was enabled for VLAN 10, with automatic recovery for ports shut down by DAI and the same extra validation as on `SW2` (`validate ip dst-mac src-mac`).
 
 `G0/2` and `G0/3` were set as trusted:
 
@@ -96,7 +96,7 @@ interface GigabitEthernet0/2
  switchport nonegotiate
 ```
 
-- **`ip default-gateway`:** `SW1` does not route, so it needs a default gateway to answer the IT workstation, which reaches it from another subnet. The gateway is the `Vlan30` SVI on `SW2`.
+- **`ip default-gateway`:** `SW1` does not route, so it needs a default gateway to reach anything outside the Admin VLAN, such as R1. The gateway is the `Vlan30` SVI on `SW2`.
 - **`no ip dhcp snooping information option`:** with option 82 enabled, `SW1` would add it to the guests' DHCP requests with an empty relay address (`giaddr`), and a Cisco IOS DHCP server like R1 drops those requests. Nothing in this network uses option 82, so it is disabled.
 - **`nonegotiate` on `G0/2`:** the link to R1 never negotiates a trunk.
 

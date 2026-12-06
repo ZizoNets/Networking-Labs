@@ -74,7 +74,12 @@ Port Security was enabled on the five Employees ports with a maximum of one MAC 
 
 ![admin port security](images/sw2-10-admin-port-security.png)
 
-`G1/3`, the IT workstation, allows one sticky MAC with `violation shutdown`. Whoever is connected to this port is inside the management network, so it is as strict as the Employees ports.
+`G1/3`, the IT workstation, allows one sticky MAC with `violation shutdown`. Whoever is connected to this port is inside the management network, so it is as strict as the Employees ports. Like the other access ports, it also has DTP disabled:
+
+```text
+interface GigabitEthernet1/3
+ switchport nonegotiate
+```
 
 ## DHCP Snooping
 
@@ -117,7 +122,7 @@ PortFast and BPDU Guard were enabled on the seven user ports:
 
 ![unused ports](images/sw2-15-unused-ports.png)
 
-The seven unused ports (`G2/1–G2/3` and `G3/0–G3/3`) were set as access ports in VLAN 998 and shut down. A device connected to them gets no link, and even if one is enabled by mistake, it lands in a VLAN with no hosts and no gateway.
+The seven unused ports (`G2/1–G2/3` and `G3/0–G3/3`) were set as access ports in VLAN 998 and shut down. A device connected to them gets no connectivity, and even if one is enabled by mistake, it lands in a VLAN with no hosts and no gateway.
 
 ![write](images/sw2-16-write.png)
 
@@ -156,6 +161,6 @@ line vty 0 15
  exec-timeout 10 0
 ```
 
-The reasoning behind each line is on the [R1 page](R1%20Config.md#device-hardening).
+The reasoning behind each line is on the [R1 page](R1%20Config.md#device-hardening). The configuration was saved again with `write` after the hardening.
 
-> **Note:** the routed port `G1/1` and the device hardening were applied without screenshots, so they are shown as configuration blocks. The routed port also appears in the routing table of `SW2` as `192.168.3.8/30`, directly connected on `GigabitEthernet1/1`.
+> **Note:** the routed port `G1/1`, `nonegotiate` on `G1/3` and the device hardening were applied without screenshots, so they are shown as configuration blocks. The routed port also appears in the routing table of `SW2` as `192.168.3.8/30`, directly connected on `GigabitEthernet1/1`.

@@ -149,7 +149,7 @@ Dynamic ARP Inspection (DAI) stops ARP spoofing. On untrusted ports, every ARP p
 - **Uplink between the switches:** `SW1 Gi0/3` only carries VLAN 30, which is not inspected. It is trusted anyway because it connects two pieces of infrastructure, following the usual practice of trusting links between switches.
 - **SW2:** the Employees gateway is the switch's own SVI, which does not enter through any port, so no port needs to be trusted.
 - **Printer:** it has a static address too, so it is not in the binding table either. Instead of trusting its port, an ARP ACL allows only its IP–MAC pair (`192.168.2.2`), so anything else on that port is still inspected.
-- **Extra validation:** `ip arp inspection validate src-mac dst-mac ip` also drops ARP packets whose MAC addresses don't match the Ethernet header, or that carry invalid IP addresses.
+- **Extra validation:** `ip arp inspection validate ip dst-mac src-mac` also drops ARP packets whose MAC addresses don't match the Ethernet header, or that carry invalid IP addresses.
 - **Admin VLAN:** not inspected. It only has static addresses and no DHCP bindings.
 
 ## 9. Port Security
@@ -217,7 +217,7 @@ permit ip any any
 - **Access point:** the AP is a VPCS placeholder, because GNS3 does not simulate wireless. Its port policy is designed for real wireless clients, but the limit of ten MACs can't be tested with a single node.
 - **IT workstation:** `Admin` is also a VPCS node, which has no SSH client. SSH access tests need an SSH-capable host in VLAN 30.
 - **Passwords:** the passwords shown in the screenshots and configuration blocks are only used in this lab.
-- **Internet access:** there is no WAN in this lab. The ACL already allows guest traffic to any other destination, so a default route on R1 towards a provider would be enough to give them Internet access.
+- **Internet access:** there is no WAN in this lab. The ACL already allows guest traffic to any other destination, so connecting the office to a provider would only need a WAN interface, a default route and NAT on R1.
 - **Lines starting with `$`:** in some screenshots IOS scrolled long commands to the left, so the start of the line is hidden.
 
 ## 14. Configuration Pages
