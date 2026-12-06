@@ -2,7 +2,7 @@
 
 A Cisco networking lab focused on access-layer security: DHCP Snooping, Dynamic ARP Inspection, Port Security, switchport hardening and secure device management, in a single-office network with inter-VLAN routing on a Layer 3 switch.
 
-<img width="1770" height="981" alt="lab006 topology" src="images/lab006-topology.png" />
+<img width="1770" height="981" alt="lab005 topology" src="images/lab005-topology.png" />
 
 ## 1. Lab Scenario
 
